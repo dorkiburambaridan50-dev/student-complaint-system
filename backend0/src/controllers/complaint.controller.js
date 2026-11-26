@@ -175,7 +175,7 @@ async function trackComplaintByTicket(req, res) {
 // ADMIN SIGN-UP
 async function registerAdmin(req, res) {
   try {
-    const { full_name, email, password, department_id } = req.body;
+    const { full_name, email, password, department_id, role, created_at } = req.body;
 
     if (!full_name || !email || !password) {
       return res.status(400).json({
@@ -237,7 +237,7 @@ async function loginAdmin(req, res) {
     const cleanEmail = email.trim().toLowerCase();
 
     const result = await pool.query(
-      `SELECT admin_id, full_name, email, department_id
+      `SELECT admin_id, full_name, email, department_id, role
        FROM admins
        WHERE email = $1 AND password = $2`,
       [cleanEmail, password]
@@ -366,6 +366,18 @@ async function updateComplaint(req, res) {
 }
 
 // DELETE (Remove a complaint by ticketId)
+function requireSuperAdmin(req, res, next) {
+  const adminRole = req.headers['x-admin-role'];
+
+  if (adminRole !== 'super_admin') {
+    return res.status(403).json({
+      success: false,
+      message: 'Only a super_admin can delete complaints.',
+    });
+  }
+
+  next();
+}
 async function deleteComplaint(req, res) {
   try {
     const ticketId = req.params.ticketId.trim().toUpperCase();
@@ -388,6 +400,7 @@ async function deleteComplaint(req, res) {
     return res.status(500).json({ success: false, message: 'Failed to delete complaint.' });
   }
 }
+ 
 
 module.exports = {
   registerStudent,
