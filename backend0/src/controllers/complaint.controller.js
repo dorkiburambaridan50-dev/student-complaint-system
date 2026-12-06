@@ -204,6 +204,7 @@ async function registerAdmin(req, res) {
       RETURNING admin_id, full_name, email, department_id, created_at;
     `;
 
+    
     const result = await pool.query(insertSql, [
       full_name.trim(),
       cleanEmail,

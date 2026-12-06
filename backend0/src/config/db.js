@@ -1,13 +1,13 @@
-const { Pool } = require('pg'); // 'pg' is the PostgreSQL client for Node.js
-require('dotenv').config();    // Loads variables from .env into process.env
+const { Pool } = require('pg');
 
-// A Pool manages multiple reusable database connections instead of opening a new one every time
 const pool = new Pool({
-  connectionString: process.env.SUPABASE_URL,
+  connectionString: process.env.DATABASE_URL,
   ssl: {
     rejectUnauthorized: false, // Supabase requires SSL; this avoids self-signed cert errors in dev
   },
 });
+console.log('DB URL:', process.env.DATABASE_URL);  
+
 
 // Test connection once when module loads
 pool.query('SELECT NOW()', (err, res) => {
