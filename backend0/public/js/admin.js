@@ -193,6 +193,7 @@ function renderComplaintsTable(complaints) {
     .join('');
 }
 
+
 // Helper to load a row's values into Section 2's Update Form
 function prefillUpdateForm(ticketId, status, departmentId) {
   document.getElementById('updateTicketId').value = ticketId;

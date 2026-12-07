@@ -313,6 +313,24 @@ async function getAllComplaints(req, res) {
     return res.status(500).json({ success: false, message: 'Failed to load complaints.' });
   }
 }
+// const getAllComplaints = async (req, res) => {
+//   try {
+//     const result = await pool.query(
+//       'SELECT * FROM complaints ORDER BY created_at DESC'
+//     );
+
+//     return res.status(200).json({
+//       success: true,
+//       complaints: result.rows,
+//     });
+//   } catch (err) {
+//     console.error('Error fetching complaints:', err);
+//     return res.status(500).json({
+//       success: false,
+//       message: 'Failed to load complaints',
+//     });
+//   }
+// };
 
 // UPDATE (Admin updates status, department, or adds a progress note)
 async function updateComplaint(req, res) {
@@ -410,6 +428,7 @@ module.exports = {
   registerAdmin,
   loginAdmin,
   getAllComplaints,
+  
   updateComplaint,
   deleteComplaint,
 };
