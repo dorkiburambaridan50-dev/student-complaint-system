@@ -4,6 +4,12 @@ const {
   registerStudent,
   registerAdmin,
   loginAdmin,
+  forgotPassword,
+  studentSignup,
+  studentLogin,
+  getStudentComplaints,
+  getAllStudentsForAdmin,
+  updateStudentStatus,
   submitComplaint,
   trackComplaintByTicket,
   getAllComplaints,
@@ -28,6 +34,12 @@ router.post('/students/signup', registerStudent);
 router.post('/complaints', submitComplaint);
 router.post('/admin/signup', registerAdmin);
 router.post('/admin/login', loginAdmin);
+router.post('/students/register', studentSignup);
+router.post('/students/login', studentLogin);
+router.post('/students/forgot-password', forgotPassword);
+router.get('/students/:studentId/complaints', getStudentComplaints);
+router.get('/admin/students', getAllStudentsForAdmin);
+router.patch('/admin/students/:studentId/status', updateStudentStatus);
 router.get('/complaints', getAllComplaints);
 router.get('/complaints/:ticketId', trackComplaintByTicket);
 router.patch('/complaints/:ticketId', updateComplaint);
