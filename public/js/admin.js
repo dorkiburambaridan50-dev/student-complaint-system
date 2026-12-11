@@ -103,6 +103,10 @@ function syncAuthView() {
   }
 }
 
+const session = JSON.parse(localStorage.getItem('sck_student_session') || 'null');
+if (!session) {
+  window.location.replace('./auth.html?mode=login');
+}
 // 1. ADMIN SIGNUP
 async function handleAdminSignup(event) {
   event.preventDefault();

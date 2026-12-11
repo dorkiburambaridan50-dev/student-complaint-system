@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Authentication — Student Complaint Platform</title>
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --olive-main: #5c7132;
+      --olive-dark: #4a5c27;
+      --charcoal-footer: #1f2328;
+    }
+
+    body {
+      background-color: #f4f5f7;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .auth-header {
+      background-color: var(--olive-main);
+      padding: 1rem 0;
+    }
+
+    .btn-olive {
+      background-color: var(--olive-main);
+      border-color: var(--olive-main);
+      color: #ffffff;
+      font-weight: 500;
+    }
+
+    .btn-olive:hover,
+    .btn-olive:focus {
+      background-color: var(--olive-dark);
+      border-color: var(--olive-dark);
+      color: #ffffff;
+    }
+
+    .nav-pills .nav-link.active {
+      background-color: var(--olive-main);
+    }
+
+    .nav-pills .nav-link {
+      color: #374151;
+      font-weight: 500;
+    }
+
+    footer {
+      margin-top: auto;
+      background-color: var(--charcoal-footer);
+      color: #e5e7eb;
+      padding: 1.25rem 0;
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Olive Top Header -->
+  <header class="auth-header">
+    <div class="container d-flex justify-content-between align-items-center">
+      <a href="./index.html" class="text-white text-decoration-none fw-semibold d-flex align-items-center gap-2">
+        <img
+          src="./src/images/fuet.png.jpg"
+          alt="School Logo"
+          width="32"
+          height="32"
+          class="rounded bg-white p-1"
+          onerror="this.style.display='none'"
+        />
+        <span>Student's Complaint kit </span>
+      </a>
+      <a href="./index.html" class="btn btn-outline-light btn-sm">Back to Home</a>
+    </div>
+  </header>
+
+  <!-- Main Authentication Card -->
+  <main class="container py-5">
+    <div class="row justify-content-center">
+      <div class="col-lg-6 col-md-8">
+        <div id="authAlert" class="alert d-none" role="alert"></div>
+
+        <!-- Portal Switcher: Student vs Admin -->
+        <ul class="nav nav-pills nav-fill bg-white p-2 rounded shadow-sm mb-3" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link active"
+              id="studentPortalTab"
+              data-bs-toggle="pill"
+              data-bs-target="#studentPortalPane"
+              type="button"
+            >
+              Student Portal
+            </button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button
+              class="nav-link"
+              id="adminPortalTab"
+              data-bs-toggle="pill"
+              data-bs-target="#adminPortalPane"
+              type="button"
+            >
+              Admin Portal
+            </button>
+          </li>
+        </ul>
+
+        <div class="tab-content">
+          <!-- ==================== STUDENT PORTAL ==================== -->
+          <div class="tab-pane fade show active" id="studentPortalPane">
+            <div class="card shadow-sm border-0">
+              <div class="card-header bg-white">
+                <ul class="nav nav-tabs card-header-tabs" role="tablist">
+                  <li class="nav-item">
+                    <button
+                      class="nav-link active"
+                      id="studentLoginTabBtn"
+                      data-bs-toggle="tab"
+                      data-bs-target="#studentLoginTab"
+                      type="button"
+                    >
+                      Student Login
+                    </button>
+                  </li>
+                  <li class="nav-item">
+                    <button
+                      class="nav-link"
+                      id="studentSignupTabBtn"
+                      data-bs-toggle="tab"
+                      data-bs-target="#studentSignupTab"
+                      type="button"
+                    >
+                      Student Sign Up
+                    </button>
+                  </li>
+                  <li class="nav-item">
+                    <button
+                      class="nav-link"
+                      id="studentForgotTabBtn"
+                      data-bs-toggle="tab"
+                      data-bs-target="#studentForgotTab"
+                      type="button"
+                    >
+                      Forgot Password
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card-body p-4 tab-content">
+                <!-- Student Login -->
+                <div class="tab-pane fade show active" id="studentLoginTab">
+                  <h2 class="h5 fw-semibold mb-3">Sign In to Student Dashboard</h2>
+                  <form id="studentLoginForm">
+                    <div class="mb-3">
+                      <label class="form-label">Email Address</label>
+                      <input type="email" id="stuLoginEmail" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Password</label>
+                      <input type="password" id="stuLoginPassword" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-olive w-100">Login</button>
+                  </form>
+                </div>
+
+                <!-- Student Sign Up -->
+                <div class="tab-pane fade" id="studentSignupTab">
+                  <h2 class="h5 fw-semibold mb-3">Create Student Account</h2>
+                  <form id="studentSignupForm">
+                    <div class="mb-3">
+                      <label class="form-label">Matriculation Number</label>
+                      <input
+                        type="text"
+                        id="stuSignupMatric"
+                        class="form-control"
+                        placeholder="e.g. FT/0000/01234"
+                        required
+                      />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Full Name</label>
+                      <input type="text" id="stuSignupName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Email Address</label>
+                      <input type="email" id="stuSignupEmail" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Password</label>
+                      <input type="password" id="stuSignupPassword" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-olive w-100">Register Account</button>
+                  </form>
+                </div>
+
+                <!-- Forgot Password -->
+                <div class="tab-pane fade" id="studentForgotTab">
+                  <h2 class="h5 fw-semibold mb-3">Reset Student Password</h2>
+                  <form id="studentForgotForm">
+                    <div class="mb-3">
+                      <label class="form-label">Registered Email</label>
+                      <input type="email" id="stuForgotEmail" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">6-Digit Reset Code</label>
+                      <div class="input-group">
+                        <input type="text" id="stuForgotCode" class="form-control" placeholder="Click Send Code" />
+                        <button type="button" id="sendResetCodeBtn" class="btn btn-outline-secondary">
+                          Send Code
+                        </button>
+                      </div>
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">New Password</label>
+                      <input type="password" id="stuForgotNewPassword" class="form-control" />
+                    </div>
+                    <button type="submit" class="btn btn-olive w-100">Update Password</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- ==================== ADMIN PORTAL ==================== -->
+          <div class="tab-pane fade" id="adminPortalPane">
+            <div class="card shadow-sm border-0">
+              <div class="card-header bg-white">
+                <ul class="nav nav-tabs card-header-tabs" role="tablist">
+                  <li class="nav-item">
+                    <button
+                      class="nav-link active"
+                      id="adminLoginTabBtn"
+                      data-bs-toggle="tab"
+                      data-bs-target="#adminLoginTab"
+                      type="button"
+                    >
+                      Admin Sign In
+                    </button>
+                  </li>
+                  <li class="nav-item">
+                    <button
+                      class="nav-link"
+                      id="adminSignupTabBtn"
+                      data-bs-toggle="tab"
+                      data-bs-target="#adminSignupTab"
+                      type="button"
+                    >
+                      Admin Sign Up
+                    </button>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="card-body p-4 tab-content">
+                <!-- Admin Login -->
+                <div class="tab-pane fade show active" id="adminLoginTab">
+                  <h2 class="h5 fw-semibold mb-3">Administrator Sign In</h2>
+                  <form id="adminLoginForm">
+                    <div class="mb-3">
+                      <label class="form-label">Admin Email</label>
+                      <input type="email" id="admLoginEmail" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Password</label>
+                      <input type="password" id="admLoginPassword" class="form-control" required />
+                    </div>
+                    <button type="submit" class="btn btn-olive w-100">Sign In to Admin Dashboard</button>
+                  </form>
+                </div>
+
+                <!-- Admin Sign Up -->
+                <div class="tab-pane fade" id="adminSignupTab">
+                  <h2 class="h5 fw-semibold mb-3">Register Administrator</h2>
+                  <form id="adminSignupForm">
+                    <div class="mb-3">
+                      <label class="form-label">Full Name</label>
+                      <input type="text" id="admSignupName" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Admin Email</label>
+                      <input type="email" id="admSignupEmail" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Password</label>
+                      <input type="password" id="admSignupPassword" class="form-control" required />
+                    </div>
+                    <div class="mb-3">
+                      <label class="form-label">Assigned Department (Optional)</label>
+                      <select id="admSignupDept" class="form-select">
+                        <option value="">All Departments / General</option>
+                        <option value="1">1 — Facilities &amp; Maintenance</option>
+                        <option value="2">2 — Academic Affairs</option>
+                        <option value="3">3 — Information Technology (IT)</option>
+                        <option value="4">4 — Student Housing &amp; Hostel</option>
+                      </select>
+                    </div>
+                    <button type="submit" class="btn btn-olive w-100">Create Admin Account</button>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="text-center">
+    <div class="container">
+      <div>© 2026 Student Complaint &amp; Feedback System. All rights reserved.</div>
+      <div class="text-secondary small mt-1">Published by Barida Dorkiburam</div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./js/auth.js"></script>
+  <script>document.addEventListener('DOMContentLoaded', () => {
+  const params = new URLSearchParams(window.location.search);
+  const mode = params.get('mode');
+
+  if (mode === 'signup') {
+    document.querySelector('[data-bs-target="#tabSignup"]')?.click();
+  } else if (mode === 'login') {
+    document.querySelector('[data-bs-target="#tabLogin"]')?.click();
+  }
+});</script>
+</body>
+</html>
