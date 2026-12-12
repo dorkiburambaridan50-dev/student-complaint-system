@@ -1,5 +1,5 @@
 // Change to your deployed backend URL when hosting online
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'http://localhost:6543/api';
 
 // Helper to show status messages in a <div id="messageBox"></div>
 function showMessage(text, isError = false) {

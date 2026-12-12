@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'http://localhost:6543/api';
 const STUDENT_SESSION_KEY = 'sck_student_session';
 
 function showStudentAlert(message, type = 'success') {

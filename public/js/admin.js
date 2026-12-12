@@ -1,4 +1,4 @@
-const API_BASE_URL = 'http://localhost:5000/api';
+const API_BASE_URL = 'http://localhost:6543/api';
 const ADMIN_SESSION_KEY = 'sck_logged_in_admin';
 const COMPLAINT_STATUSES = ['pending', 'under_review', 'in_progress', 'resolved', 'rejected'];
 
