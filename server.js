@@ -5,7 +5,7 @@ require('dotenv').config();
 const apiRoutes = require('./src/routes/apiRoutes');
 
 const app = express();
-const PORT = process.env.PORT || 5000;
+const PORT = process.env.PORT || 6543;
 
 // Middleware: runs on incoming requests before reaching your routes
 app.use(cors());         // Allows frontend pages (like GitHub Pages or local HTML) to call this API
